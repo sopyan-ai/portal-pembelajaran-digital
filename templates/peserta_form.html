@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Tambah Peserta</h3>
+<div class="card p-4 mt-3" style="max-width:600px">
+<form method="post">
+<label class="form-label">Nama Lengkap</label>
+<input name="nama" class="form-control mb-3" required placeholder="Contoh: Budi Santoso">
+<label class="form-label">NIK</label>
+<input name="nik" class="form-control mb-3" placeholder="16 digit">
+<label class="form-label">Email</label>
+<input name="email" type="email" class="form-control mb-3" placeholder="nama@email.com">
+<label class="form-label">Kelas / Program</label>
+<input name="kelas" class="form-control mb-3" placeholder="Contoh: Kelas A">
+<label class="form-label">Status</label>
+<select name="status" class="form-select mb-3">
+<option value="Aktif">Aktif</option>
+<option value="Non-Aktif">Non-Aktif</option>
+</select>
+<button class="btn btn-primary">Simpan Peserta</button>
+<a href="/peserta" class="btn btn-secondary">Batal</a>
+</form>
+</div>
+{% endblock %}
