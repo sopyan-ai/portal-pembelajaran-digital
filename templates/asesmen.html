@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Asesmen Berbasis Kompetensi</h3>
+<div class="card p-4 mt-3" style="max-width:700px">
+<form method="post">
+<label class="form-label">Pilih Peserta</label>
+<select name="peserta_id" class="form-select mb-3" required>
+<option value="">-- Pilih Peserta --</option>
+{% for p in peserta %}<option value="{{p.id}}">{{p.nama}} - {{p.kelas}}</option>{% endfor %}
+</select>
+<label class="form-label">Mata Pelajaran / Kompetensi</label>
+<input name="mata_pelajaran" class="form-control mb-3" required placeholder="Contoh: Matematika">
+<label class="form-label">Nilai (0-100)</label>
+<input name="nilai" type="number" min="0" max="100" class="form-control mb-3" required placeholder="85">
+<label class="form-label">Keterangan</label>
+<input name="keterangan" class="form-control mb-3" placeholder="Contoh: Baik">
+<button class="btn btn-primary">Simpan Nilai</button>
+</form>
+</div>
+<div class="card p-3 mt-4">
+<h5>Hasil Asesmen</h5>
+<table class="table"><tr><th>Peserta</th><th>Mapel</th><th>Nilai</th><th>Status</th><th>Tanggal</th></tr>
+{% for a in asesmen %}
+<tr><td>{{a.peserta.nama}}</td><td>{{a.mata_pelajaran}}</td><td>{{a.nilai}}</td>
+<td><span class="badge {% if a.status=='Lulus' %}bg-success{% else %}bg-danger{% endif %}">{{a.status}}</span></td>
+<td>{{a.tanggal}}</td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted">Belum ada asesmen</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}
