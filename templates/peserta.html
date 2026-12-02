@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+<h3>Status Peserta</h3>
+<a href="/peserta/tambah" class="btn btn-primary">+ Tambah Peserta</a>
+</div>
+<form class="d-flex my-3" method="get">
+<input name="q" value="{{q}}" class="form-control me-2" placeholder="Cari nama / NIK / kelas...">
+<button class="btn btn-outline-primary">Cari</button>
+</form>
+<div class="card p-3">
+<table class="table table-hover">
+<tr><th>Nama</th><th>NIK</th><th>Email</th><th>Kelas</th><th>Status</th><th>Aksi</th></tr>
+{% for p in peserta %}
+<tr><td>{{p.nama}}</td><td>{{p.nik}}</td><td>{{p.email}}</td><td>{{p.kelas}}</td>
+<td><span class="badge bg-success">{{p.status}}</span></td>
+<td><a href="/peserta/hapus/{{p.id}}" onclick="return confirm('Hapus?')" class="btn btn-sm btn-danger">Hapus</a></td></tr>
+{% else %}<tr><td colspan="6" class="text-center text-muted">Belum ada peserta. Coba Tambah / Upload Excel</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}
