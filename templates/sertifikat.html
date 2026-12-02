@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Sertifikat Digital</h3>
+<div class="card p-3 mt-3">
+<table class="table table-hover">
+<tr><th>Peserta</th><th>Nomor Sertifikat</th><th>Program</th><th>Tanggal Terbit</th><th>Aksi</th></tr>
+{% for s in sertifikat %}
+<tr><td>{{s.peserta.nama}}</td><td>{{s.nomor}}</td><td>{{s.program}}</td><td>{{s.tanggal_terbit}}</td>
+<td><a href="/sertifikat/{{s.id}}" class="btn btn-sm btn-success">Lihat / Unduh</a></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted">Belum ada sertifikat. Sertifikat terbit otomatis jika peserta Lulus.</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}
