@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-5 text-center mx-auto" style="max-width:700px;border:3px solid #198754">
+<h2 class="text-success">SERTIFIKAT</h2>
+<p>Dengan ini menyatakan bahwa</p>
+<h3>{{s.peserta.nama}}</h3>
+<p>NIK: {{s.peserta.nik}}</p>
+<p>Telah menyelesaikan program</p>
+<h4>{{s.program}}</h4>
+<p>Nomor Sertifikat: <b>{{s.nomor}}</b></p>
+<p>Tanggal Terbit: {{s.tanggal_terbit}}</p>
+<p class="text-muted">QR Code verifikasi: {{s.qr_code}}</p>
+<a href="/sertifikat" class="btn btn-primary mt-3">Kembali</a>
+</div>
+{% endblock %}
