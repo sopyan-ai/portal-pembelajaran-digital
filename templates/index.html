@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Dashboard</h3>
+<p class="text-muted">Selamat datang di Portal Pembelajaran Digital</p>
+<div class="row g-3">
+<div class="col-md-3"><div class="card p-3"><h6>Total Peserta</h6><h2>{{total}}</h2></div></div>
+<div class="col-md-3"><div class="card p-3"><h6>Peserta Aktif</h6><h2 class="text-success">{{aktif}}</h2></div></div>
+<div class="col-md-3"><div class="card p-3"><h6>Total Asesmen</h6><h2>{{total_asesmen}}</h2></div></div>
+<div class="col-md-3"><div class="card p-3"><h6>Lulus</h6><h2 class="text-primary">{{lulus}}</h2></div></div>
+</div>
+<div class="card mt-4 p-3">
+<h5>Peserta Terbaru</h5>
+<table class="table"><tr><th>Nama</th><th>Kelas</th><th>Status</th></tr>
+{% for p in peserta %}<tr><td>{{p.nama}}</td><td>{{p.kelas}}</td><td><span class="badge bg-success">{{p.status}}</span></td></tr>
+{% else %}<tr><td colspan="3" class="text-center text-muted">Belum ada peserta</td></tr>{% endfor %}
+</table>
+<a href="/peserta/tambah" class="btn btn-primary">+ Tambah Peserta</a>
+<a href="/upload" class="btn btn-success">Upload Excel</a>
+</div>
+{% endblock %}
